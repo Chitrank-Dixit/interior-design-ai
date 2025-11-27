@@ -71,7 +71,7 @@ const App = () => {
         setError("Failed to generate design. Please try again.");
         setMessages(prev => [...prev, {
             role: 'model',
-            text: "I encountered an error while generating the image. Please try a different prompt.",
+            text: err.message || "I encountered an error while generating the image. Please try a different prompt.",
             timestamp: Date.now()
         }]);
     } finally {

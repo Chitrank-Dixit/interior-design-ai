@@ -58,6 +58,13 @@ export const editImage = async (
           return `data:${part.inlineData.mimeType || 'image/jpeg'};base64,${part.inlineData.data}`;
         }
       }
+      
+      // If no image found, check if there's a text refusal/explanation
+      for (const part of response.candidates[0].content.parts) {
+        if (part.text) {
+           throw new Error(part.text);
+        }
+      }
     }
     
     throw new Error("No image generated in response.");
